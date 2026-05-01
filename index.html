@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أكاديمية مزامير داوود العالمية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC7A;
+    --gold-dark: #8B6914;
+    --deep: #0D1117;
+    --surface: #161B22;
+    --surface2: #1E2530;
+    --border: rgba(201,168,76,0.2);
+    --text: #F0EAD6;
+    --text-muted: #8B8070;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--deep);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .bg-pattern {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,168,76,0.015) 40px, rgba(201,168,76,0.015) 41px);
+  }
+  .container {
+    position: relative; z-index: 1;
+    max-width: 480px; margin: 0 auto;
+    padding: 2rem 1.5rem;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+
+  /* Header */
+  .header { text-align: center; margin-bottom: 3rem; }
+  .logo-ring {
+    width: 90px; height: 90px; margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: pulse-ring 3s ease-in-out infinite;
+  }
+  .logo-ring::before {
+    content: '';
+    position: absolute; inset: 6px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(201,168,76,0.3);
+  }
+  .logo-inner {
+    font-family: 'Amiri', serif;
+    font-size: 28px; color: var(--gold);
+  }
+  @keyframes pulse-ring {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.2); }
+    50% { box-shadow: 0 0 0 12px rgba(201,168,76,0); }
+  }
+  .academy-name {
+    font-family: 'Amiri', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.5; margin-bottom: 0.4rem;
+  }
+  .academy-sub {
+    font-size: 12px; color: var(--text-muted);
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1rem auto;
+  }
+
+  /* Pages */
+  .page { display: none; width: 100%; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Home Buttons */
+  .home-buttons { display: flex; flex-direction: column; gap: 1rem; width: 100%; }
+  .btn-main {
+    width: 100%; padding: 18px 24px;
+    border-radius: 12px; border: 1px solid;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    position: relative; overflow: hidden;
+  }
+  .btn-main::before {
+    content: ''; position: absolute; inset: 0;
+    opacity: 0; transition: opacity 0.2s;
+    background: rgba(255,255,255,0.05);
+  }
+  .btn-main:hover::before { opacity: 1; }
+  .btn-main:active { transform: scale(0.98); }
+  .btn-present {
+    background: rgba(29, 158, 117, 0.1);
+    border-color: rgba(29, 158, 117, 0.5);
+    color: #5DCAA5;
+  }
+  .btn-present:hover { background: rgba(29,158,117,0.18); border-color: #5DCAA5; }
+  .btn-absent {
+    background: rgba(216, 90, 48, 0.1);
+    border-color: rgba(216, 90, 48, 0.5);
+    color: #F0997B;
+  }
+  .btn-absent:hover { background: rgba(216,90,48,0.18); border-color: #F0997B; }
+  .btn-icon { font-size: 20px; }
+
+  /* Admin link */
+  .admin-link {
+    margin-top: 2.5rem; font-size: 12px;
+    color: var(--text-muted); cursor: pointer;
+    text-decoration: none; transition: color 0.2s;
+    display: block; text-align: center;
+  }
+  .admin-link:hover { color: var(--gold); }
+
+  /* Form Card */
+  .form-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+    width: 100%;
+  }
+  .form-section-title {
+    font-family: 'Amiri', serif;
+    font-size: 20px; color: var(--gold-light);
+    margin-bottom: 1.5rem; text-align: center;
+  }
+  .field { margin-bottom: 1.2rem; }
+  .field label {
+    display: block; font-size: 13px;
+    color: var(--text-muted); margin-bottom: 8px;
+  }
+  .field input, .field textarea {
+    width: 100%; padding: 12px 14px;
+    background: var(--surface2);
+    border: 0.5px solid rgba(201,168,76,0.2);
+    border-radius: 10px; color: var(--text);
+    font-family: 'Cairo', sans-serif; font-size: 14px;
+    transition: border-color 0.2s; resize: none;
+  }
+  .field input:focus, .field textarea:focus {
+    outline: none; border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+  }
+  .field input::placeholder, .field textarea::placeholder { color: var(--text-muted); }
+
+  /* Action buttons */
+  .btn-row { display: flex; gap: 10px; margin-top: 1.5rem; }
+  .btn-action {
+    flex: 1; padding: 13px;
+    border-radius: 10px; border: 0.5px solid;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-action:active { transform: scale(0.98); }
+  .btn-confirm-p {
+    background: rgba(29,158,117,0.15);
+    border-color: rgba(29,158,117,0.5); color: #5DCAA5;
+  }
+  .btn-confirm-p:hover { background: rgba(29,158,117,0.25); }
+  .btn-confirm-a {
+    background: rgba(216,90,48,0.15);
+    border-color: rgba(216,90,48,0.5); color: #F0997B;
+  }
+  .btn-confirm-a:hover { background: rgba(216,90,48,0.25); }
+  .btn-cancel {
+    background: transparent;
+    border-color: rgba(255,255,255,0.1); color: var(--text-muted);
+  }
+  .btn-cancel:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+
+  /* Success */
+  .success-wrap { text-align: center; padding: 1rem 0; }
+  .success-circle {
+    width: 64px; height: 64px; border-radius: 50%;
+    margin: 0 auto 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .success-circle.green { background: rgba(29,158,117,0.15); }
+  .success-circle.red { background: rgba(216,90,48,0.15); }
+  .success-title { font-family: 'Amiri', serif; font-size: 20px; color: var(--gold-light); margin-bottom: 0.5rem; }
+  .success-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+  /* Admin dashboard */
+  .dashboard-header {
+    display: flex; align-items: center;
+    justify-content: space-between; margin-bottom: 1.5rem;
+  }
+  .dash-title { font-family: 'Amiri', serif; font-size: 20px; color: var(--gold-light); }
+  .btn-reset {
+    padding: 7px 14px; border-radius: 8px;
+    border: 0.5px solid rgba(216,90,48,0.4);
+    background: rgba(216,90,48,0.1); color: #F0997B;
+    font-family: 'Cairo', sans-serif; font-size: 12px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-reset:hover { background: rgba(216,90,48,0.2); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 1.5rem; }
+  .tab {
+    flex: 1; padding: 9px; border-radius: 8px;
+    border: 0.5px solid rgba(201,168,76,0.2);
+    background: transparent; color: var(--text-muted);
+    font-family: 'Cairo', sans-serif; font-size: 13px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .tab.active { background: rgba(201,168,76,0.12); border-color: var(--gold); color: var(--gold-light); }
+  .record-list { max-height: 280px; overflow-y: auto; }
+  .record-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 0; border-bottom: 0.5px solid rgba(201,168,76,0.08);
+  }
+  .record-item:last-child { border-bottom: none; }
+  .badge {
+    font-size: 11px; padding: 3px 8px;
+    border-radius: 20px; font-weight: 600;
+    white-space: nowrap; margin-top: 2px;
+  }
+  .badge-p { background: rgba(29,158,117,0.15); color: #5DCAA5; }
+  .badge-a { background: rgba(216,90,48,0.15); color: #F0997B; }
+  .record-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .record-reason { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .record-time { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .empty-state { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 13px; }
+  .count-badge {
+    display: inline-block; background: rgba(201,168,76,0.12);
+    color: var(--gold); font-size: 11px; padding: 2px 7px;
+    border-radius: 20px; margin-right: 6px;
+  }
+  .error-msg { font-size: 12px; color: #F0997B; text-align: center; margin-top: 8px; display: none; }
+
+  /* Confirm dialog */
+  .confirm-overlay {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.7);
+    align-items: center; justify-content: center;
+  }
+  .confirm-overlay.show { display: flex; }
+  .confirm-box {
+    background: var(--surface); border: 0.5px solid var(--border);
+    border-radius: 14px; padding: 1.5rem; max-width: 320px; width: 90%;
+    text-align: center;
+  }
+  .confirm-title { font-family: 'Amiri', serif; font-size: 18px; color: var(--text); margin-bottom: 0.5rem; }
+  .confirm-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 1.5rem; }
+  .confirm-btns { display: flex; gap: 10px; }
+  .scrollbar-gold::-webkit-scrollbar { width: 4px; }
+  .scrollbar-gold::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-gold::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="bg-pattern"></div>
+<div class="container">
+
+  <div class="header">
+    <div class="logo-ring"><span class="logo-inner">م</span></div>
+    <div class="academy-name">أكاديمية مزامير داوود<br>العالمية</div>
+    <div class="divider"></div>
+    <div class="academy-sub">نظام تسجيل الحضور</div>
+  </div>
+
+  <!-- Home -->
+  <div id="page-home" class="page active" style="width:100%">
+    <div class="home-buttons">
+      <button class="btn-main btn-present" onclick="go('page-present')">
+        <span class="btn-icon">✓</span> تسجيل حضور
+      </button>
+      <button class="btn-main btn-absent" onclick="go('page-absent')">
+        <span class="btn-icon">✗</span> تسجيل غياب
+      </button>
+    </div>
+    <a class="admin-link" onclick="go('page-admin-login')">• دخول المشرف •</a>
+  </div>
+
+  <!-- Present Form -->
+  <div id="page-present" class="page">
+    <div class="form-card">
+      <div class="form-section-title">تسجيل الحضور</div>
+      <div class="field">
+        <label>الاسم</label>
+        <input type="text" id="present-name" placeholder="أدخل اسمك" />
+      </div>
+      <div class="btn-row">
+        <button class="btn-action btn-cancel" onclick="go('page-home')">إلغاء</button>
+        <button class="btn-action btn-confirm-p" onclick="submitPresent()">تأكيد الإرسال</button>
+      </div>
+      <div id="present-error" class="error-msg">الرجاء إدخال الاسم</div>
+    </div>
+  </div>
+
+  <!-- Absent Form -->
+  <div id="page-absent" class="page">
+    <div class="form-card">
+      <div class="form-section-title">تسجيل الغياب</div>
+      <div class="field">
+        <label>الاسم الثلاثي</label>
+        <input type="text" id="absent-name" placeholder="أدخل اسمك الثلاثي" />
+      </div>
+      <div class="field">
+        <label>سبب الغياب</label>
+        <textarea id="absent-reason" rows="3" placeholder="اكتب سبب الغياب..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn-action btn-cancel" onclick="go('page-home')">إلغاء</button>
+        <button class="btn-action btn-confirm-a" onclick="submitAbsent()">تأكيد الإرسال</button>
+      </div>
+      <div id="absent-error" class="error-msg">الرجاء تعبئة جميع الحقول</div>
+    </div>
+  </div>
+
+  <!-- Success Present -->
+  <div id="page-success-p" class="page">
+    <div class="form-card">
+      <div class="success-wrap">
+        <div class="success-circle green">✓</div>
+        <div class="success-title">تم تسجيل الحضور</div>
+        <div class="success-sub">تم إرسال بياناتك بنجاح</div>
+        <button class="btn-action btn-confirm-p" style="width:100%" onclick="go('page-home')">العودة للرئيسية</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Absent -->
+  <div id="page-success-a" class="page">
+    <div class="form-card">
+      <div class="success-wrap">
+        <div class="success-circle red">✓</div>
+        <div class="success-title">تم تسجيل الغياب</div>
+        <div class="success-sub">تم إرسال بياناتك بنجاح</div>
+        <button class="btn-action btn-confirm-a" style="width:100%" onclick="go('page-home')">العودة للرئيسية</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login -->
+  <div id="page-admin-login" class="page">
+    <div class="form-card">
+      <div class="form-section-title">دخول المشرف</div>
+      <div class="field">
+        <label>الرمز السري</label>
+        <input type="password" id="admin-pass" placeholder="أدخل الرمز السري" onkeydown="if(event.key==='Enter')checkAdmin()" />
+      </div>
+      <div class="btn-row">
+        <button class="btn-action btn-cancel" onclick="go('page-home')">إلغاء</button>
+        <button class="btn-action btn-confirm-p" onclick="checkAdmin()">دخول</button>
+      </div>
+      <div id="admin-error" class="error-msg">الرمز السري غير صحيح</div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="page-dashboard" class="page">
+    <div class="form-card">
+      <div class="dashboard-header">
+        <div class="dash-title">لوحة المشرف</div>
+        <button class="btn-reset" onclick="confirmReset()">حذف جميع الردود</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" id="tab-p" onclick="switchTab('p')">الحضور <span class="count-badge" id="cnt-p">0</span></button>
+        <button class="tab" id="tab-a" onclick="switchTab('a')">الغياب <span class="count-badge" id="cnt-a">0</span></button>
+      </div>
+      <div id="list-p" class="record-list scrollbar-gold"></div>
+      <div id="list-a" class="record-list scrollbar-gold" style="display:none"></div>
+      <button class="btn-action btn-cancel" style="width:100%;margin-top:1.2rem" onclick="go('page-home')">خروج</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Confirm Reset Dialog -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-title">حذف جميع الردود</div>
+    <div class="confirm-sub">هل أنت متأكد؟ سيتم حذف جميع بيانات الحضور والغياب ولا يمكن التراجع</div>
+    <div class="confirm-btns">
+      <button class="btn-action btn-cancel" style="flex:1" onclick="closeConfirm()">إلغاء</button>
+      <button class="btn-action btn-confirm-a" style="flex:1" onclick="doReset()">حذف</button>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDR30IfIg74JkfdLQEtNR7K_cdDPK4xcK0",
+  authDomain: "attendance-4c4d6.firebaseapp.com",
+  databaseURL: "https://attendance-4c4d6-default-rtdb.firebaseio.com",
+  projectId: "attendance-4c4d6",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+const ADMIN_PASS = "KKDDMAMZAMERDOODA";
+
+function go(pageId){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+}
+
+function submitPresent(){
+  let name=document.getElementById('present-name').value.trim();
+  let err=document.getElementById('present-error');
+  if(!name){err.style.display='block';return;}
+  err.style.display='none';
+
+  db.ref("present").push({
+    name:name,
+    time:new Date().toLocaleString('ar')
+  });
+
+  document.getElementById('present-name').value='';
+  go('page-success-p');
+}
+
+function submitAbsent(){
+  let name=document.getElementById('absent-name').value.trim();
+  let reason=document.getElementById('absent-reason').value.trim();
+  let err=document.getElementById('absent-error');
+
+  if(!name||!reason){err.style.display='block';return;}
+  err.style.display='none';
+
+  db.ref("absent").push({
+    name:name,
+    reason:reason,
+    time:new Date().toLocaleString('ar')
+  });
+
+  document.getElementById('absent-name').value='';
+  document.getElementById('absent-reason').value='';
+  go('page-success-a');
+}
+
+function checkAdmin(){
+  let pass=document.getElementById('admin-pass').value;
+  let err=document.getElementById('admin-error');
+
+  if(pass===ADMIN_PASS){
+    err.style.display='none';
+    document.getElementById('admin-pass').value='';
+    renderDashboard();
+    go('page-dashboard');
+  }else{
+    err.style.display='block';
+  }
+}
+
+function switchTab(t){
+  document.getElementById('list-p').style.display=t==='p'?'block':'none';
+  document.getElementById('list-a').style.display=t==='a'?'block':'none';
+  document.getElementById('tab-p').classList.toggle('active',t==='p');
+  document.getElementById('tab-a').classList.toggle('active',t==='a');
+}
+
+function renderDashboard(){
+
+  db.ref("present").on("value",snap=>{
+    let data=snap.val()||{};
+    let arr=Object.values(data);
+    document.getElementById('cnt-p').textContent=arr.length;
+
+    document.getElementById('list-p').innerHTML=
+      arr.length?arr.map(x=>`
+      <div class="record-item">
+        <span class="badge badge-p">حضور</span>
+        <div>
+          <div class="record-name">${x.name}</div>
+          <div class="record-time">${x.time}</div>
+        </div>
+      </div>`).join("")
+      :'<div class="empty-state">لا توجد تسجيلات حضور</div>';
+  });
+
+  db.ref("absent").on("value",snap=>{
+    let data=snap.val()||{};
+    let arr=Object.values(data);
+    document.getElementById('cnt-a').textContent=arr.length;
+
+    document.getElementById('list-a').innerHTML=
+      arr.length?arr.map(x=>`
+      <div class="record-item">
+        <span class="badge badge-a">غياب</span>
+        <div>
+          <div class="record-name">${x.name}</div>
+          <div class="record-reason">${x.reason}</div>
+          <div class="record-time">${x.time}</div>
+        </div>
+      </div>`).join("")
+      :'<div class="empty-state">لا توجد تسجيلات غياب</div>';
+  });
+}
+
+function confirmReset(){
+  document.getElementById('confirm-overlay').classList.add('show');
+}
+function closeConfirm(){
+  document.getElementById('confirm-overlay').classList.remove('show');
+}
+function doReset(){
+  db.ref("present").remove();
+  db.ref("absent").remove();
+  closeConfirm();
+}
+</script>
+
+</body>
+</html>
